@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS Budgets (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ClientName TEXT NOT NULL,
+    Objective TEXT NOT NULL,
+    SystemType TEXT NOT NULL,
+    EstimatedHours REAL NOT NULL,
+    Methodology TEXT NOT NULL,
+    FinalPrice REAL NOT NULL,
+    Summary TEXT NOT NULL,
+    CreatedAt TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS BudgetLogs (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    BudgetId INTEGER NOT NULL,
+    Step TEXT NOT NULL,
+    Message TEXT NOT NULL,
+    CreatedAt TEXT NOT NULL,
+    FOREIGN KEY (BudgetId) REFERENCES Budgets(Id)
+);
